@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalogo de Ropa</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="catalog-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Coleccion privada</p>
+          <h1>Catalogo de Ropa</h1>
+        </div>
+        <div class="actions">
+          <label class="import-button" for="photoInput">
+            <span>Importar fotos</span>
+            <input id="photoInput" type="file" accept="image/*" multiple />
+          </label>
+        </div>
+      </header>
+
+      <section class="controls" aria-label="Filtros del catalogo">
+        <button class="filter-button active" data-filter="all">Todo</button>
+        <button class="filter-button" data-filter="grupo-1">Seccion 01</button>
+        <button class="filter-button" data-filter="grupo-2">Seccion 02</button>
+        <button class="filter-button" data-filter="grupo-3">Seccion 03</button>
+        <button class="filter-button" data-filter="grupo-4">Seccion 04</button>
+      </section>
+
+      <section class="catalog-sections" id="catalogGrid" aria-live="polite"></section>
+    </main>
+
+    <div class="image-preview" id="imagePreview" aria-hidden="true">
+      <img alt="" />
+      <span></span>
+    </div>
+
+    <template id="productCardTemplate">
+      <article class="product-card">
+        <div class="product-image-wrap">
+          <img class="product-image" alt="" />
+        </div>
+        <div class="product-info">
+          <div>
+            <h2 class="product-name"></h2>
+            <p class="product-category"></p>
+          </div>
+          <p class="product-code"></p>
+        </div>
+      </article>
+    </template>
+
+    <script src="catalog-data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
